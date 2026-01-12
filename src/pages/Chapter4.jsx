@@ -191,7 +191,7 @@ function UserInfo({ user }) {
         
         <div className="code-comparison">
           <div>
-            <strong>❌ {t.chapter.wrongLabel}:</strong>
+            <strong style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><FaTimesCircle style={{ color: '#ef4444' }} /> {t.chapter.wrongLabel}:</strong>
             <CodeExample
               code={`function Welcome(props) {
   props.name = "John"; // ERREUR!
@@ -201,7 +201,7 @@ function UserInfo({ user }) {
             />
           </div>
           <div>
-            <strong>✅ {t.chapter.correctLabel}:</strong>
+            <strong style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><FaCheckCircle style={{ color: '#10b981' }} /> {t.chapter.correctLabel}:</strong>
             <CodeExample
               code={`function Welcome({ name }) {
   // Utiliser state si vous devez changer les valeurs

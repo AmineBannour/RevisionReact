@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { FaRoute, FaLink, FaLock, FaCheckCircle } from 'react-icons/fa'
+import { FaRoute, FaLink, FaLock, FaCheckCircle, FaTimesCircle } from 'react-icons/fa'
 import { HiLightBulb, HiCheckCircle } from 'react-icons/hi'
 import { useLanguage } from '../contexts/LanguageContext'
 import CodeExample from '../components/CodeExample'
@@ -273,7 +273,17 @@ function ProtectedRoute({ isAuthenticated }) {
         <div className="live-demo">
           <h4>{t.chapter.ch6AuthDemo}:</h4>
           <div className="component-demo">
-            <p>{t.chapter.status}: {isAuthenticated ? `✅ ${t.chapter.authenticated}` : `❌ ${t.chapter.notAuthenticated}`}</p>
+            <p style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              {t.chapter.status}: {isAuthenticated ? (
+                <>
+                  <FaCheckCircle style={{ color: '#10b981' }} /> {t.chapter.authenticated}
+                </>
+              ) : (
+                <>
+                  <FaTimesCircle style={{ color: '#ef4444' }} /> {t.chapter.notAuthenticated}
+                </>
+              )}
+            </p>
             <button 
               onClick={() => setIsAuthenticated(!isAuthenticated)}
               style={{ marginTop: '1rem' }}

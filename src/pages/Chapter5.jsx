@@ -81,7 +81,7 @@ function Chapter5() {
         </h2>
         <div className="key-rules">
           <div className="key-rule">
-            <strong>✅ {t.chapter.do}:</strong>
+            <strong style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><FaCheckCircle style={{ color: '#10b981' }} /> {t.chapter.do}:</strong>
             <ul>
               <li>Appeler les hooks au niveau supérieur</li>
               <li>Appeler uniquement depuis les fonctions React</li>
@@ -89,7 +89,7 @@ function Chapter5() {
             </ul>
           </div>
           <div className="key-rule">
-            <strong>❌ {t.chapter.dont}:</strong>
+            <strong style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><FaTimesCircle style={{ color: '#ef4444' }} /> {t.chapter.dont}:</strong>
             <ul>
               <li>Appeler dans des boucles ou conditions</li>
               <li>Appeler depuis des fonctions JavaScript régulières</li>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FaPuzzlePiece } from 'react-icons/fa'
+import { FaPuzzlePiece, FaCheckCircle, FaTimesCircle, FaInfoCircle, FaCode } from 'react-icons/fa'
 import { HiLightBulb, HiCheckCircle } from 'react-icons/hi'
 import { useLanguage } from '../contexts/LanguageContext'
 import CodeExample from '../components/CodeExample'
@@ -78,13 +78,13 @@ function Chapter3() {
             </tbody>
           </table>
         </div>
-        <p style={{ marginTop: '1rem', color: '#3b82f6', fontSize: '0.9rem', fontWeight: '500' }}>
-          📌 {t.chapter.ch3TodayStandard}
+        <p style={{ marginTop: '1rem', color: '#3b82f6', fontSize: '0.9rem', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <FaInfoCircle /> {t.chapter.ch3TodayStandard}
         </p>
         
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1rem', marginTop: '1.5rem' }}>
           <div>
-            <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem', color: '#fff' }}>🔹 {t.chapter.example} {t.chapter.ch3FunctionalComponent.toLowerCase()}</h3>
+            <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem', color: '#fff', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><FaCode /> {t.chapter.example} {t.chapter.ch3FunctionalComponent.toLowerCase()}</h3>
             <CodeExample
               code={`function App() {
   return <h1>Bonjour LFIG 2</h1>;
@@ -96,7 +96,7 @@ export default App;`}
             />
           </div>
           <div>
-            <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem', color: '#fff' }}>🔹 {t.chapter.example} {t.chapter.ch3ClassComponent.toLowerCase()}</h3>
+            <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem', color: '#fff', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><FaCode /> {t.chapter.example} {t.chapter.ch3ClassComponent.toLowerCase()}</h3>
             <CodeExample
               code={`class App extends Component {
   render() {
@@ -117,7 +117,7 @@ export default App;`}
         </h2>
         
         <div className="rule-item">
-          <h3>🧩 {t.chapter.ch3Step1}</h3>
+          <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><FaPuzzlePiece /> {t.chapter.ch3Step1}</h3>
           <p>{t.chapter.ch3Step1Desc}</p>
           <CodeExample
             code={`import { StrictMode } from "react";
@@ -127,7 +127,7 @@ import { createRoot } from "react-dom/client";`}
         </div>
 
         <div className="rule-item">
-          <h3>🧩 {t.chapter.ch3Step2}</h3>
+          <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><FaPuzzlePiece /> {t.chapter.ch3Step2}</h3>
           <p>{t.chapter.ch3Step2Desc}</p>
           <CodeExample
             code={`const element = document.getElementById("root");`}
@@ -136,7 +136,7 @@ import { createRoot } from "react-dom/client";`}
         </div>
 
         <div className="rule-item">
-          <h3>🧩 {t.chapter.ch3Step3}</h3>
+          <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><FaPuzzlePiece /> {t.chapter.ch3Step3}</h3>
           <CodeExample
             code={`const root = createRoot(element);`}
             explanation="Création de la racine React pour le rendu"
@@ -144,7 +144,7 @@ import { createRoot } from "react-dom/client";`}
         </div>
 
         <div className="rule-item">
-          <h3>🧩 {t.chapter.ch3Step4}</h3>
+          <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><FaPuzzlePiece /> {t.chapter.ch3Step4}</h3>
           <CodeExample
             code={`function App() {
   return <h1>Bonjour LFIG 2</h1>;
@@ -155,7 +155,7 @@ import { createRoot } from "react-dom/client";`}
         </div>
 
         <div className="rule-item">
-          <h3>🧩 {t.chapter.ch3Step5}</h3>
+          <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><FaPuzzlePiece /> {t.chapter.ch3Step5}</h3>
           <CodeExample
             code={`root.render(
   <StrictMode>
@@ -401,7 +401,7 @@ const items = [
         <p>{t.chapter.ch3KeysDesc}</p>
         <div className="key-rules">
           <div className="key-rule">
-            <strong>✅ {t.chapter.doKeys}:</strong>
+            <strong style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><FaCheckCircle style={{ color: '#10b981' }} /> {t.chapter.doKeys}:</strong>
             <ul>
               <li>Utiliser des identifiants stables et uniques</li>
               <li>Utiliser des ID de vos données</li>
@@ -409,7 +409,7 @@ const items = [
             </ul>
           </div>
           <div className="key-rule">
-            <strong>❌ {t.chapter.dontKeys}:</strong>
+            <strong style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><FaTimesCircle style={{ color: '#ef4444' }} /> {t.chapter.dontKeys}:</strong>
             <ul>
               <li>Utiliser l'index du tableau comme clé (si la liste peut être réordonnée)</li>
               <li>Générer des clés aléatoirement</li>
