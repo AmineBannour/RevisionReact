@@ -66,7 +66,9 @@ function CodeExample({ code, explanation, language = 'jsx', liveResult }) {
       'async', 'await', 'try', 'catch', 'finally', 'throw', 'new', 'typeof',
       'true', 'false', 'null', 'undefined', 'useState', 'useEffect', 'useRef',
       'useMemo', 'useCallback', 'useContext', 'useReducer', 'React', 'Component',
-      'props', 'state', 'setState', 'map', 'filter', 'reduce', 'find', 'includes'
+      'props', 'state', 'setState', 'map', 'filter', 'reduce', 'find', 'includes',
+      'require', 'module', 'mongoose', 'Schema', 'model', 'app', 'get', 'post',
+      'put', 'delete', 'req', 'res', 'next'
     ]
     
     // Highlight "class" keyword only in JavaScript context (class MyClass, not class="")
@@ -97,15 +99,22 @@ function CodeExample({ code, explanation, language = 'jsx', liveResult }) {
     }).join('')
     
     // Step 7: Restore protected comments and strings
-    placeholders.forEach(({ placeholder, content, type }) => {
+    // Restore in reverse order to avoid conflicts
+    for (let i = placeholders.length - 1; i >= 0; i--) {
+      const { placeholder, content, type } = placeholders[i]
       const escaped = content
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
       
       const className = type === 'comment' ? 'comment' : 'string'
-      highlighted = highlighted.replace(placeholder, `<span class="${className}">${escaped}</span>`)
-    })
+      // Use a more specific replacement to avoid partial matches
+      const regex = new RegExp(placeholder.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')
+      highlighted = highlighted.replace(regex, `<span class="${className}">${escaped}</span>`)
+    }
+    
+    // Final check: remove any remaining placeholders (shouldn't happen, but safety check)
+    highlighted = highlighted.replace(/__PL\d+__/g, '')
     
     return highlighted
   }

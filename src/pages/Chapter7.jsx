@@ -192,19 +192,37 @@ app.use(cors({
         <p>{t.chapter.ch7MongoDBDesc}</p>
         
         <CodeExample
-          code={`# Installer Mongoose
-npm install mongoose
+          code={`const mongoose = require("mongoose");
 
-# server.js
-const mongoose = require('mongoose');
+mongoose.connect("mongodb://localhost:27017/maBase")
+.then(() => console.log("MongoDB connecté"))
+.catch(err => console.log(err));`}
+          explanation="L'URL MongoDB est le premier paramètre de mongoose.connect(). Format: 'mongodb://host:port/database'. localhost:27017 est le serveur local, maBase est le nom de la base de données."
+          liveResult={
+            <div style={{ textAlign: 'left' }}>
+              <p style={{ margin: '0.25rem 0', fontSize: '0.9rem' }}>
+                <strong>Format de l'URL:</strong><br />
+                <code style={{ background: '#1a1a1a', padding: '0.2rem 0.4rem', borderRadius: '4px' }}>mongodb://localhost:27017/maBase</code>
+              </p>
+              <p style={{ margin: '0.5rem 0', fontSize: '0.85rem', color: '#9ca3af' }}>
+                • <code>mongodb://</code> = protocole<br />
+                • <code>localhost</code> = serveur (local)<br />
+                • <code>27017</code> = port par défaut MongoDB<br />
+                • <code>maBase</code> = nom de la base de données
+              </p>
+            </div>
+          }
+        />
+        
+        <div style={{ marginTop: '1.5rem' }}>
+          <h3 style={{ fontSize: '1.1rem', marginBottom: '0.75rem', color: '#fff' }}>Exemple complet avec schéma et modèle:</h3>
+          <CodeExample
+            code={`const mongoose = require("mongoose");
 
-// Connexion à MongoDB
-mongoose.connect('mongodb://localhost:27017/monapp', {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
-})
-.then(() => console.log('MongoDB connecté'))
-.catch(err => console.error(err));
+// Connexion
+mongoose.connect("mongodb://localhost:27017/maBase")
+.then(() => console.log("MongoDB connecté"))
+.catch(err => console.log(err));
 
 // Définir un schéma
 const userSchema = new mongoose.Schema({
@@ -214,15 +232,16 @@ const userSchema = new mongoose.Schema({
 });
 
 // Créer un modèle
-const User = mongoose.model('User', userSchema);
+const User = mongoose.model("User", userSchema);
 
-// Utiliser le modèle
-app.get('/api/users', async (req, res) => {
+// Utiliser le modèle dans une route
+app.get("/api/users", async (req, res) => {
   const users = await User.find();
   res.json(users);
 });`}
-          explanation="Mongoose est un ODM (Object Document Mapper) qui simplifie les opérations MongoDB"
-        />
+            explanation="Exemple complet: connexion, définition du schéma, création du modèle, et utilisation dans une route API."
+          />
+        </div>
       </section>
 
       <section className="section">
