@@ -23,6 +23,154 @@ function Chapter3() {
       <section className="section">
         <h2>
           <HiLightBulb className="section-title-icon" />
+          {t.chapter.ch3IntroComponents}
+        </h2>
+        <p>{t.chapter.ch3IntroComponentsDesc}</p>
+        <div className="components-grid">
+          <div className="component-card">
+            <div className="component-icon-wrapper">
+              <HiCheckCircle className="component-icon" />
+            </div>
+            <h3>{t.chapter.ch3Reusability}</h3>
+          </div>
+          <div className="component-card">
+            <div className="component-icon-wrapper">
+              <HiCheckCircle className="component-icon" />
+            </div>
+            <h3>{t.chapter.ch3Modularity}</h3>
+          </div>
+        </div>
+        <p style={{ marginTop: '1rem', color: '#9ca3af', fontSize: '0.9rem' }}>
+          <strong>{t.chapter.ch3ComponentsBuildingBlocks}</strong>
+        </p>
+      </section>
+
+      <section className="section">
+        <h2>
+          <HiLightBulb className="section-title-icon" />
+          {t.chapter.ch3CreatingComponentsTypes}
+        </h2>
+        <div className="comparison-table">
+          <table>
+            <thead>
+              <tr>
+                <th>{t.chapter.ch3FunctionalComponent}</th>
+                <th>{t.chapter.ch3ClassComponent}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>{t.chapter.ch3FunctionalBased}</td>
+                <td>{t.chapter.ch3ClassBased}</td>
+              </tr>
+              <tr>
+                <td>{t.chapter.ch3FunctionalSimple}</td>
+                <td>{t.chapter.ch3ClassHeavy}</td>
+              </tr>
+              <tr>
+                <td>{t.chapter.ch3FunctionalHooks}</td>
+                <td>{t.chapter.ch3ClassState}</td>
+              </tr>
+              <tr>
+                <td>{t.chapter.ch3FunctionalModern}</td>
+                <td>{t.chapter.ch3ClassOld}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style={{ marginTop: '1rem', color: '#3b82f6', fontSize: '0.9rem', fontWeight: '500' }}>
+          📌 {t.chapter.ch3TodayStandard}
+        </p>
+        
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1rem', marginTop: '1.5rem' }}>
+          <div>
+            <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem', color: '#fff' }}>🔹 {t.chapter.example} {t.chapter.ch3FunctionalComponent.toLowerCase()}</h3>
+            <CodeExample
+              code={`function App() {
+  return <h1>Bonjour LFIG 2</h1>;
+}
+
+export default App;`}
+              explanation="Composant fonctionnel simple et moderne"
+              liveResult={<h1 style={{ margin: 0, fontSize: '1.25rem' }}>Bonjour LFIG 2</h1>}
+            />
+          </div>
+          <div>
+            <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem', color: '#fff' }}>🔹 {t.chapter.example} {t.chapter.ch3ClassComponent.toLowerCase()}</h3>
+            <CodeExample
+              code={`class App extends Component {
+  render() {
+    return <h1>Bonjour LFIG 2</h1>;
+  }
+}`}
+              explanation="Composant de classe (ancienne méthode)"
+              liveResult={<h1 style={{ margin: 0, fontSize: '1.25rem' }}>Bonjour LFIG 2</h1>}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <h2>
+          <HiLightBulb className="section-title-icon" />
+          {t.chapter.ch3AppCreationSteps}
+        </h2>
+        
+        <div className="rule-item">
+          <h3>🧩 {t.chapter.ch3Step1}</h3>
+          <p>{t.chapter.ch3Step1Desc}</p>
+          <CodeExample
+            code={`import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";`}
+            explanation="StrictMode détecte les erreurs pendant le développement. createRoot active le mode concurrent (performance)."
+          />
+        </div>
+
+        <div className="rule-item">
+          <h3>🧩 {t.chapter.ch3Step2}</h3>
+          <p>{t.chapter.ch3Step2Desc}</p>
+          <CodeExample
+            code={`const element = document.getElementById("root");`}
+            explanation="Le <div id='root'></div> se trouve dans index.html"
+          />
+        </div>
+
+        <div className="rule-item">
+          <h3>🧩 {t.chapter.ch3Step3}</h3>
+          <CodeExample
+            code={`const root = createRoot(element);`}
+            explanation="Création de la racine React pour le rendu"
+          />
+        </div>
+
+        <div className="rule-item">
+          <h3>🧩 {t.chapter.ch3Step4}</h3>
+          <CodeExample
+            code={`function App() {
+  return <h1>Bonjour LFIG 2</h1>;
+}`}
+            explanation="Création du composant principal App"
+            liveResult={<h1 style={{ margin: 0, fontSize: '1.25rem' }}>Bonjour LFIG 2</h1>}
+          />
+        </div>
+
+        <div className="rule-item">
+          <h3>🧩 {t.chapter.ch3Step5}</h3>
+          <CodeExample
+            code={`root.render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);`}
+            explanation="Affichage du composant App dans la racine avec StrictMode"
+            liveResult={<h1 style={{ margin: 0, fontSize: '1.25rem' }}>Bonjour LFIG 2</h1>}
+          />
+        </div>
+      </section>
+
+      <section className="section">
+        <h2>
+          <HiLightBulb className="section-title-icon" />
           {t.chapter.ch3WhatIsJSX}
         </h2>
         <p>{t.chapter.ch3JSXDesc}</p>
