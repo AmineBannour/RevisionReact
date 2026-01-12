@@ -41,6 +41,7 @@ export function LanguageProvider({ children }) {
         explanation: 'Explication',
         liveDemo: 'Démo en Direct',
         liveExample: 'Exemple en Direct',
+        liveResult: 'Résultat',
         tryIt: 'Essayez-le',
         correct: 'Correct',
         wrong: 'Incorrect',

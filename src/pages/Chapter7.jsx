@@ -243,6 +243,12 @@ import axios from 'axios';
 axios.get('http://localhost:5000/api/items')
   .then(res => setData(res.data));`}
           explanation="Fetch est intégré au navigateur. Axios est une bibliothèque avec une API plus simple."
+          liveResult={
+            <div style={{ textAlign: 'left' }}>
+              <p style={{ margin: '0.25rem 0', fontSize: '0.9rem' }}>Requête GET → <code style={{ background: '#1a1a1a', padding: '0.2rem 0.4rem', borderRadius: '4px' }}>/api/items</code></p>
+              <p style={{ margin: '0.25rem 0', fontSize: '0.9rem' }}>Réponse: <code style={{ background: '#1a1a1a', padding: '0.2rem 0.4rem', borderRadius: '4px' }}>[{`{"id": 1, "name": "Item 1"}`}]</code></p>
+            </div>
+          }
         />
       </section>
 

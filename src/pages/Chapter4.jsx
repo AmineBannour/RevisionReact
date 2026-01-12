@@ -68,6 +68,12 @@ function Welcome(props) {
 <Welcome name="Sara" />
 <Welcome name="John" />`}
           explanation="Les props sont passées comme attributs et accessibles via l'objet props"
+          liveResult={
+            <div>
+              <h1 style={{ margin: '0.5rem 0', fontSize: '1.25rem' }}>Bonjour, Sara!</h1>
+              <h1 style={{ margin: '0.5rem 0', fontSize: '1.25rem' }}>Bonjour, John!</h1>
+            </div>
+          }
         />
 
         <div className="live-demo">
@@ -97,6 +103,15 @@ function Welcome(props) {
 <List items={[1, 2, 3]} />         // Array
 <UserInfo user={{name: "Sara"}} /> // Object`}
           explanation="Les props peuvent être de n'importe quel type JavaScript"
+          liveResult={
+            <div style={{ textAlign: 'left' }}>
+              <p style={{ margin: '0.25rem 0' }}>String: "Sara"</p>
+              <p style={{ margin: '0.25rem 0' }}>Number: 25</p>
+              <p style={{ margin: '0.25rem 0' }}>Boolean: true</p>
+              <p style={{ margin: '0.25rem 0' }}>Array: [1, 2, 3]</p>
+              <p style={{ margin: '0.25rem 0' }}>Object: {"{name: 'Sara'}"}</p>
+            </div>
+          }
         />
       </section>
 
@@ -118,6 +133,7 @@ function UserInfo({ user }) {
   return <div>{user.name}</div>;
 }`}
           explanation="La déstructuration rend le code plus propre et plus facile à lire"
+          liveResult={<div>Sara</div>}
         />
 
         <div className="live-demo">
@@ -157,6 +173,12 @@ function UserInfo({ user }) {
 <Welcome />           // "Bonjour, Invité!"
 <Welcome name="Sara" /> // "Bonjour, Sara!"`}
           explanation="Les props par défaut garantissent que les composants fonctionnent même lorsque les props sont manquantes"
+          liveResult={
+            <div>
+              <h1 style={{ margin: '0.5rem 0', fontSize: '1.25rem' }}>Bonjour, Invité!</h1>
+              <h1 style={{ margin: '0.5rem 0', fontSize: '1.25rem' }}>Bonjour, Sara!</h1>
+            </div>
+          }
         />
       </section>
 

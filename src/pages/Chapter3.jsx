@@ -32,6 +32,7 @@ function Welcome() {
   return <h1>Bonjour, le Monde!</h1>;
 }`}
           explanation="JSX ressemble à HTML mais c'est en fait JavaScript. React le convertit en appels de fonction JavaScript."
+          liveResult={<h1 style={{ margin: 0, fontSize: '1.5rem' }}>Bonjour, le Monde!</h1>}
         />
       </section>
 
@@ -92,6 +93,12 @@ function Counter() {
   </div>
 );`}
             explanation="Envelopper dans une div ou utiliser React Fragment (<>...</>)"
+            liveResult={
+              <div>
+                <h1 style={{ margin: '0 0 0.5rem 0', fontSize: '1.25rem' }}>Titre</h1>
+                <p style={{ margin: 0 }}>Paragraphe</p>
+              </div>
+            }
           />
         </div>
 
@@ -139,6 +146,14 @@ function Counter() {
   );
 }`}
           explanation="Toute expression JavaScript valide peut être utilisée à l'intérieur des accolades"
+          liveResult={
+            <div>
+              <h1 style={{ margin: '0 0 0.5rem 0', fontSize: '1.25rem' }}>Bonjour, React!</h1>
+              <p style={{ margin: '0.25rem 0' }}>Âge: 10</p>
+              <p style={{ margin: '0.25rem 0' }}>Statut: Actif</p>
+              <p style={{ margin: '0.25rem 0' }}>L'année prochaine: 11</p>
+            </div>
+          }
         />
       </section>
 
@@ -181,6 +196,13 @@ const items = [
   <li key={item.id}>{item.name}</li>
 ))}`}
           explanation="Les clés aident React à identifier quels éléments ont changé. Utilisez des identifiants stables et uniques lorsque c'est possible."
+          liveResult={
+            <ul style={{ textAlign: 'left', margin: 0, paddingLeft: '1.5rem' }}>
+              <li>Pomme</li>
+              <li>Banane</li>
+              <li>Cerise</li>
+            </ul>
+          }
         />
       </section>
 
@@ -213,6 +235,13 @@ const items = [
 // Logique AND
 {isLoggedIn && <h1>Bon retour!</h1>}`}
           explanation="Utilisez l'opérateur ternaire pour deux options, && pour afficher conditionnellement."
+          liveResult={
+            <div>
+              <h1 style={{ margin: '0.5rem 0', fontSize: '1.25rem' }}>Bon retour!</h1>
+              <p style={{ margin: '0.5rem 0', fontSize: '0.9rem', color: '#9ca3af' }}>Si isLoggedIn = false:</p>
+              <h1 style={{ margin: '0.5rem 0', fontSize: '1.25rem' }}>Veuillez vous connecter.</h1>
+            </div>
+          }
         />
       </section>
 

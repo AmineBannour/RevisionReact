@@ -214,6 +214,12 @@ function TextInput() {
   );
 }`}
           explanation="useRef est utile pour accéder aux éléments DOM ou stocker des valeurs mutables"
+          liveResult={
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <input type="text" placeholder="Champ de texte" style={{ padding: '0.5rem', width: '150px' }} />
+              <button style={{ padding: '0.5rem 1rem' }}>Focus Input</button>
+            </div>
+          }
         />
 
         <div className="live-demo">

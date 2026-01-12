@@ -4,7 +4,7 @@ import { HiLightBulb } from 'react-icons/hi'
 import { useLanguage } from '../contexts/LanguageContext'
 import './CodeExample.css'
 
-function CodeExample({ code, explanation, language = 'jsx' }) {
+function CodeExample({ code, explanation, language = 'jsx', liveResult }) {
   const [copied, setCopied] = useState(false)
   const { t } = useLanguage()
 
@@ -135,6 +135,16 @@ function CodeExample({ code, explanation, language = 'jsx' }) {
         <div className="code-explanation">
           <HiLightBulb className="explanation-icon" />
           <strong>{t.chapter.explanation}:</strong> {explanation}
+        </div>
+      )}
+      {liveResult && (
+        <div className="live-result">
+          <div className="live-result-header">
+            <span className="live-result-label">{t.chapter.liveResult || 'Résultat:'}</span>
+          </div>
+          <div className="live-result-content">
+            {liveResult}
+          </div>
         </div>
       )}
     </div>

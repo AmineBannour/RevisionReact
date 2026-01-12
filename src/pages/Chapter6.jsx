@@ -80,6 +80,12 @@ function App() {
   );
 }`}
           explanation="BrowserRouter fournit le contexte de routage. Routes définit les chemins d'URL et les composants."
+          liveResult={
+            <div style={{ textAlign: 'left' }}>
+              <p style={{ margin: '0.25rem 0' }}>URL: <code style={{ background: '#1a1a1a', padding: '0.2rem 0.4rem', borderRadius: '4px' }}>/</code> → Affiche Home</p>
+              <p style={{ margin: '0.25rem 0' }}>URL: <code style={{ background: '#1a1a1a', padding: '0.2rem 0.4rem', borderRadius: '4px' }}>/about</code> → Affiche About</p>
+            </div>
+          }
         />
       </section>
 
@@ -103,6 +109,13 @@ function Navbar() {
   );
 }`}
           explanation="Link empêche le rechargement de page et met à jour l'URL"
+          liveResult={
+            <nav style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+              <a href="#" style={{ color: '#3b82f6', textDecoration: 'none' }}>Accueil</a>
+              <a href="#" style={{ color: '#3b82f6', textDecoration: 'none' }}>À propos</a>
+              <a href="#" style={{ color: '#3b82f6', textDecoration: 'none' }}>Contact</a>
+            </nav>
+          }
         />
 
       </section>

@@ -155,6 +155,12 @@ function Welcome() {
   );
 }`}
           explanation="JSX ressemble à HTML mais c'est en fait JavaScript. Remarquez className au lieu de class, et les accolades pour les expressions JavaScript."
+          liveResult={
+            <div>
+              <h1 style={{ margin: '0 0 0.5rem 0', fontSize: '1.25rem' }}>Bonjour, React!</h1>
+              <p style={{ margin: 0 }}>Ceci est la syntaxe JSX.</p>
+            </div>
+          }
         />
 
         <p style={{ marginTop: '1rem', color: '#9ca3af', fontSize: '0.9rem' }}>
@@ -179,6 +185,7 @@ const element = React.createElement(
   'Bonjour le Monde'
 );`}
           explanation="Babel transpile JSX en appels React.createElement(). C'est ce qui s'exécute réellement dans le navigateur."
+          liveResult={<h1 style={{ margin: 0, fontSize: '1.25rem' }}>Bonjour le Monde</h1>}
         />
       </section>
     </div>
