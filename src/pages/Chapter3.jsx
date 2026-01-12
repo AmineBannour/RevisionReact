@@ -1,0 +1,248 @@
+import { useState } from 'react'
+import { FaPuzzlePiece } from 'react-icons/fa'
+import { HiLightBulb, HiCheckCircle } from 'react-icons/hi'
+import { useLanguage } from '../contexts/LanguageContext'
+import CodeExample from '../components/CodeExample'
+import './Chapter.css'
+
+function Chapter3() {
+  const { t } = useLanguage()
+  const [count, setCount] = useState(0)
+  const [name, setName] = useState('React')
+  const items = ['Pomme', 'Banane', 'Cerise']
+  const [showConditional, setShowConditional] = useState(true)
+
+  return (
+    <div className="chapter">
+      <div className="chapter-header">
+        <FaPuzzlePiece className="chapter-title-icon" />
+        <h1>{t.chapter.ch3Title}</h1>
+        <p>{t.chapter.ch3Subtitle}</p>
+      </div>
+
+      <section className="section">
+        <h2>
+          <HiLightBulb className="section-title-icon" />
+          {t.chapter.ch3WhatIsJSX}
+        </h2>
+        <p>{t.chapter.ch3JSXDesc}</p>
+        <CodeExample
+          code={`// Ceci est JSX
+function Welcome() {
+  return <h1>Bonjour, le Monde!</h1>;
+}`}
+          explanation="JSX ressemble à HTML mais c'est en fait JavaScript. React le convertit en appels de fonction JavaScript."
+        />
+      </section>
+
+      <section className="section">
+        <h2>
+          <HiLightBulb className="section-title-icon" />
+          {t.chapter.ch3CreatingComponents}
+        </h2>
+        <p>{t.chapter.ch3ComponentsDesc}</p>
+        
+        <div className="demo-buttons">
+          <button onClick={() => setCount(count + 1)}>Incrémenter le Compteur</button>
+        </div>
+
+        <CodeExample
+          code={`// Composant Fonctionnel (Méthode moderne)
+function Counter() {
+  const [count, setCount] = useState(0);
+  
+  return (
+    <div>
+      <p>Compte: {count}</p>
+      <button onClick={() => setCount(count + 1)}>
+        Incrémenter
+      </button>
+    </div>
+  );
+}
+
+// Utilisation
+<Counter />`}
+          explanation="Les composants fonctionnels sont plus simples et recommandés. Ils utilisent des hooks pour la gestion de l'état."
+        />
+
+        <div className="live-demo">
+          <h4>{t.chapter.liveExample}:</h4>
+          <div className="component-demo">
+            <p>Compte: <strong>{count}</strong></p>
+            <button onClick={() => setCount(count + 1)}>Cliquez-moi!</button>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <h2>
+          <HiLightBulb className="section-title-icon" />
+          {t.chapter.ch3JSXRules}
+        </h2>
+        
+        <div className="rule-item">
+          <h3>{t.chapter.ch3Rule1}</h3>
+          <p>{t.chapter.ch3Rule1Desc}</p>
+          <CodeExample
+            code={`return (
+  <div>
+    <h1>Titre</h1>
+    <p>Paragraphe</p>
+  </div>
+);`}
+            explanation="Envelopper dans une div ou utiliser React Fragment (<>...</>)"
+          />
+        </div>
+
+        <div className="rule-item">
+          <h3>{t.chapter.ch3Rule2}</h3>
+          <p>{t.chapter.ch3Rule2Desc}</p>
+          <p style={{ marginTop: '0.5rem', color: '#9ca3af', fontSize: '0.9rem' }}>
+            <code>class</code> → <code>className</code>, <code>for</code> → <code>htmlFor</code>, <code>onclick</code> → <code>onClick</code>
+          </p>
+        </div>
+      </section>
+
+      <section className="section">
+        <h2>
+          <HiLightBulb className="section-title-icon" />
+          {t.chapter.ch3Variables}
+        </h2>
+        <p>{t.chapter.ch3VariablesDesc}</p>
+        
+        <div className="live-demo">
+          <h4>{t.chapter.tryIt}:</h4>
+          <input 
+            type="text" 
+            value={name} 
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Entrez votre nom"
+            style={{ padding: '0.5rem', margin: '0.5rem 0', width: '200px' }}
+          />
+          <p>Bonjour, <strong>{name}</strong>!</p>
+        </div>
+
+        <CodeExample
+          code={`function Greeting() {
+  const name = "React";
+  const age = 10;
+  const isActive = true;
+  
+  return (
+    <div>
+      <h1>Bonjour, {name}!</h1>
+      <p>Âge: {age}</p>
+      <p>Statut: {isActive ? 'Actif' : 'Inactif'}</p>
+      <p>L'année prochaine: {age + 1}</p>
+    </div>
+  );
+}`}
+          explanation="Toute expression JavaScript valide peut être utilisée à l'intérieur des accolades"
+        />
+      </section>
+
+      <section className="section">
+        <h2>
+          <HiLightBulb className="section-title-icon" />
+          {t.chapter.ch3RenderingLists}
+        </h2>
+        <p>{t.chapter.ch3ListsDesc}</p>
+        
+        <div className="live-demo">
+          <h4>{t.chapter.liveExample}:</h4>
+          <ul style={{ textAlign: 'left', display: 'inline-block' }}>
+            {items.map((item, index) => (
+              <li key={index}>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <CodeExample
+          code={`function ItemList() {
+  const items = ['Pomme', 'Banane', 'Cerise'];
+  
+  return (
+    <ul>
+      {items.map((item, index) => (
+        <li key={index}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+// Mieux: Utiliser des ID uniques comme clés
+const items = [
+  { id: 1, name: 'Pomme' },
+  { id: 2, name: 'Banane' }
+];
+
+{items.map(item => (
+  <li key={item.id}>{item.name}</li>
+))}`}
+          explanation="Les clés aident React à identifier quels éléments ont changé. Utilisez des identifiants stables et uniques lorsque c'est possible."
+        />
+      </section>
+
+      <section className="section">
+        <h2>
+          <HiLightBulb className="section-title-icon" />
+          {t.chapter.ch3Conditional}
+        </h2>
+        <p>{t.chapter.ch3ConditionalDesc}</p>
+        
+        <div className="demo-buttons">
+          <button onClick={() => setShowConditional(!showConditional)}>
+            Basculer la Visibilité
+          </button>
+        </div>
+
+        <div className="live-demo">
+          <h4>{t.chapter.liveExample}:</h4>
+          {showConditional && (
+            <div style={{ padding: '1rem', background: '#1e1e1e', border: '1px solid #333', borderRadius: '5px', color: '#e0e0e0' }}>
+              <p>Ce contenu est rendu conditionnellement!</p>
+            </div>
+          )}
+        </div>
+
+        <CodeExample
+          code={`// Opérateur ternaire
+{isLoggedIn ? <h1>Bon retour!</h1> : <h1>Veuillez vous connecter.</h1>}
+
+// Logique AND
+{isLoggedIn && <h1>Bon retour!</h1>}`}
+          explanation="Utilisez l'opérateur ternaire pour deux options, && pour afficher conditionnellement."
+        />
+      </section>
+
+      <section className="section">
+        <h2>
+          <HiLightBulb className="section-title-icon" />
+          {t.chapter.ch3Keys}
+        </h2>
+        <p>{t.chapter.ch3KeysDesc}</p>
+        <div className="key-rules">
+          <div className="key-rule">
+            <strong>✅ {t.chapter.doKeys}:</strong>
+            <ul>
+              <li>Utiliser des identifiants stables et uniques</li>
+              <li>Utiliser des ID de vos données</li>
+              <li>Garder les clés cohérentes</li>
+            </ul>
+          </div>
+          <div className="key-rule">
+            <strong>❌ {t.chapter.dontKeys}:</strong>
+            <ul>
+              <li>Utiliser l'index du tableau comme clé (si la liste peut être réordonnée)</li>
+              <li>Générer des clés aléatoirement</li>
+              <li>Utiliser des clés qui changent</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+export default Chapter3

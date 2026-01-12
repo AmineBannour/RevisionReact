@@ -1,0 +1,129 @@
+.code-example {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 1rem 0;
+}
+
+.code-header {
+  background: #1f1f1f;
+  padding: 0.5rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.code-language {
+  color: #6b7280;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+.copy-button {
+  background: #1f1f1f;
+  color: #9ca3af;
+  border: 1px solid #2a2a2a;
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.copy-button:hover {
+  background: #2a2a2a;
+  color: #fff;
+  border-color: #3a3a3a;
+}
+
+.copy-icon {
+  font-size: 0.85rem;
+}
+
+.code-block {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  background: #1a1a1a;
+}
+
+.code-block code {
+  font-family: 'Courier New', 'Consolas', 'Monaco', monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre;
+  color: #e5e5e5;
+  display: block;
+}
+
+.code-block code .keyword {
+  color: #3b82f6;
+}
+
+.code-block code .string {
+  color: #f59e0b;
+}
+
+.code-block code .comment {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.code-block code .number {
+  color: #10b981;
+}
+
+.code-block code .jsx-tag {
+  color: #06b6d4;
+}
+
+.code-block code span {
+  color: inherit;
+}
+
+.code-explanation {
+  background: #1f1f1f;
+  padding: 0.75rem 1rem;
+  color: #9ca3af;
+  border-top: 1px solid #2a2a2a;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.explanation-icon {
+  color: #3b82f6;
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.code-explanation strong {
+  color: #fff;
+}
+
+.code-block::-webkit-scrollbar {
+  height: 6px;
+}
+
+.code-block::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.code-block::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+  border-radius: 3px;
+}
+
+.code-block::-webkit-scrollbar-thumb:hover {
+  background: #4a4a4a;
+}
